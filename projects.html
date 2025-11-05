@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Rama Kant Kumar</title>
+    <meta name="description" content="Explore the technical projects and achievements of Rama Kant Kumar, including PCB design, embedded systems, IoT devices, and competition wins.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #00d4ff;
+            --accent: #ff6b35;
+            --neutral: #f8f9fa;
+            --dark: #2d3748;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--neutral);
+            overflow-x: hidden;
+        }
+        
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--neutral);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--secondary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            padding: 3rem 2rem;
+            background: var(--dark);
+        }
+        
+        .filter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .filter-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            border-radius: 2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Projects Grid */
+        .projects-section {
+            padding: 4rem 2rem;
+            background: var(--primary);
+        }
+        
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .project-card:hover::before {
+            left: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+            border-color: var(--secondary);
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .project-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-type {
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .project-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-tag {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--secondary);
+        }
+        
+        .project-achievements {
+            margin-bottom: 1.5rem;
+        }
+        
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+        
+        .achievement-icon {
+            font-size: 1.2rem;
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .project-link {
+            padding: 0.5rem 1rem;
+            background: var(--secondary);
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .project-link:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        /* Competition Section */
+        .competition-section {
+            padding: 4rem 2rem;
+            background: var(--dark);
+        }
+        
+        .competition-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+        }
+        
+        .competition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .competition-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .competition-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+        
+        .competition-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .competition-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+        
+        .competition-year {
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .competition-description {
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .competition-result {
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-link {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-link:hover {
+            color: var(--accent);
+        }
+        
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .project-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.6s ease;
+        }
+        
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">RK</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1 class="page-title">Technical Projects</h1>
+        <p class="page-subtitle">
+            Explore my comprehensive portfolio of hardware engineering projects, from PCB design and embedded systems 
+            to IoT devices and competition-winning innovations.
+        </p>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="filter-container">
+            <h2 class="filter-title">Filter by Technology</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="pcb-design">PCB Design</button>
+                <button class="filter-btn" data-filter="embedded">Embedded Systems</button>
+                <button class="filter-btn" data-filter="iot">IoT Devices</button>
+                <button class="filter-btn" data-filter="bms">BMS Systems</button>
+                <button class="filter-btn" data-filter="automation">Test Automation</button>
+                <button class="filter-btn" data-filter="competition">Competitions</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section">
+        <div class="projects-container">
+            <div class="projects-grid" id="projects-grid">
+                <!-- Project 1: 16-Channel DAQ -->
+                <div class="project-card fade-in" data-category="pcb-design embedded automation">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">16-Channel DAQ System</h3>
+                        </div>
+                        <span class="project-type">Professional</span>
+                    </div>
+                    <p class="project-description">
+                        Independently designed and developed complete hardware for a 16-channel data acquisition system at Techlanz. 
+                        This comprehensive solution includes schematic design, PCB layout, component integration, and RS-485 communication 
+                        with device initialization routines and signal integrity validation.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">PCB Design</span>
+                        <span class="tech-tag">RS-485</span>
+                        <span class="tech-tag">Data Acquisition</span>
+                        <span class="tech-tag">Signal Integrity</span>
+                        <span class="tech-tag">KiCad</span>
+                    </div>
+                    <div class="project-achievements">
+                        <div class="achievement-item">
+                            <span class="achievement-icon">⚡</span>
+                            <span>Independent hardware development from concept to production</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-icon">🔧</span>
+                            <span>Real-world deployment with stable performance validation</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Details</a>
+                        <a href="#" class="project-link">Technical Specs</a>
+                    </div>
+                </div>
+
+                <!-- Project 2: IoT Sensor Hub -->
+                <div class="project-card fade-in" data-category="iot embedded">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">Smart Bus IoT Sensor Hub</h3>
+                        </div>
+                        <span class="project-type">Team Lead</span>
+                    </div>
+                    <p class="project-description">
+                        Led a 4-member hardware team in developing an IoT sensor hub for smart bus systems, integrating 7-8 environmental 
+                        sensors with telematics gateway. Real-time data collection enables preventive actions and safety system triggers 
+                        for enhanced passenger experience.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">IoT Gateway</span>
+                        <span class="tech-tag">Environmental Sensors</span>
+                        <span class="tech-tag">Team Leadership</span>
+                        <span class="tech-tag">Telematics</span>
+                        <span class="tech-tag">Real-time Monitoring</span>
+                    </div>
+                    <div class="project-achievements">
+                        <div class="achievement-item">
+                            <span class="achievement-icon">👥</span>
+                            <span>Led 4-member hardware engineering team</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-icon">🚌</span>
+                            <span>Multi-sensor integration for smart transportation</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Case Study</a>
+                        <a href="#" class="project-link">Architecture</a>
+                    </div>
+                </div>
+
+                <!-- Project 3: CNC Plotter -->
+                <div class="project-card fade-in" data-category="embedded automation competition">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">CNC Plotter Machine</h3>
+                        </div>
+                        <span class="project-type">Research</span>
+                    </div>
+                    <p class="project-description">
+                        Developed a low-cost, precise 2D CNC plotter using Arduino Uno (ATmega328) and GRBL firmware. Features user-friendly 
+                        X/Y/Z control with emergency stop and tool selection. Published research at NCBISF-24 conference with applications 
+                        in PCB design, architectural drawings, and artwork.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">CNC Control</span>
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">GRBL</span>
+                        <span class="tech-tag">G-code Processing</span>
+                        <span class="tech-tag">Published Research</span>
+                    </div>
+                    <div class="project-achievements">
+                        <div class="achievement-item">
+                            <span class="achievement-icon">📄</span>
+                            <span>Published at NCBISF-24 Conference</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-icon">🎯</span>
+                            <span>Cost-effective precision engineering solution</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Research Paper</a>
+                        <a href="#" class="project-link">Demo Video</a>
+                    </div>
+                </div>
+
+                <!-- Project 4: BMS CAN Emulator -->
+                <div class="project-card fade-in" data-category="bms embedded">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">BMS CAN Emulator</h3>
+                        </div>
+                        <span class="project-type">Innovation</span>
+                    </div>
+                    <p class="project-description">
+                        Developed a complete BMS CAN emulator with transmitter, receiver, and decoder built entirely without CAN software tools. 
+                        Used Arduino IDE, ESP32, and TJA1040 CAN transceivers to create a functional training kit for real-time demonstrations 
+                        and educational purposes.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">CAN Protocol</span>
+                        <span class="tech-tag">ESP32</span>
+                        <span class="tech-tag">Arduino IDE</span>
+                        <span class="tech-tag">TJA1040 Transceiver</span>
+                        <span class="tech-tag">Training Kit</span>
+                    </div>
+                    <div class="project-achievements">
+                        <div class="achievement-item">
+                            <span class="achievement-icon">🔧</span>
+                            <span>Zero-dependency CAN implementation</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-icon">🎓</span>
+                            <span>Educational training kit development</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Documentation</a>
+                        <a href="#" class="project-link">Schematics</a>
+                    </div>
+                </div>
+
+                <!-- Project 5: Li-ion Battery Cycler -->
+                <div class="project-card fade-in" data-category="bms embedded">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">Li-ion Single Cell Cycler</h3>
+                        </div>
+                        <span class="project-type">R&D</span>
+                    </div>
+                    <p class="project-description">
+                        Designed and developed a fully configurable single-cell Li-ion capacity tester with programmable charge-discharge control. 
+                        Implemented SOC calibration and estimation using coulomb counting, with TFT touch SPI display for real-time visualization 
+                        and autonomous cycling workflows.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Battery Management</span>
+                        <span class="tech-tag">SOC Estimation</span>
+                        <span class="tech-tag">TFT Display</span>
+                        <span class="tech-tag">Coulomb Counting</span>
+                        <span class="tech-tag">Autonomous Control</span>
+                    </div>
+                    <div class="project-achievements">
+                        <div class="achievement-item">
+                            <span class="achievement-icon">🔋</span>
+                            <span>Precision battery testing and analysis</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-icon">📊</span>
+                            <span>Real-time data visualization system</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Test Results</a>
+                        <a href="#" class="project-link">Design Files</a>
+                    </div>
+                </div>
+
+                <!-- Project 6: 3-Axis Gimbal -->
+                <div class="project-card fade-in" data-category="pcb-design embedded">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">3-Axis Gimbal System</h3>
+                        </div>
+                        <span class="project-type">Professional</span>
+                    </div>
+                    <p class="project-description">
+                        Designed and developed PCBs for multiple modules including main controller, motor driver, and sensor boards for a 3-axis 
+                        gimbal system. Assembled and integrated PCBs for initial hardware bring-up and functional testing, ensuring stable 
+                        operation of all system components.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Motor Control</span>
+                        <span class="tech-tag">Sensor Integration</span>
+                        <span class="tech-tag">Multi-PCB Design</span>
+                        <span class="tech-tag">System Integration</span>
+                        <span class="tech-tag">Motion Control</span>
+                    </div>
+                    <div class="project-achievements">
+                        <div class="achievement-item">
+                            <span class="achievement-icon">🎥</span>
+                            <span>Professional stabilization system</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-icon">⚙️</span>
+                            <span>Multi-module PCB coordination</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">System Specs</a>
+                        <a href="#" class="project-link">Integration Guide</a>
+                    </div>
+                </div>
+
+                <!-- Project 7: BMS Cloud Integration -->
+                <div class="project-card fade-in" data-category="bms iot">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">BMS Cloud Integration</h3>
+                        </div>
+                        <span class="project-type">IoT Solution</span>
+                    </div>
+                    <p class="project-description">
+                        Streamed real-time BMS data over serial interface using ESP32 IoT device for cloud integration. Implemented SOC calculations 
+                        and transmitted processed data securely to AWS cloud infrastructure using Protocol Buffers over MQTT for optimized 
+                        communication efficiency.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">AWS Cloud</span>
+                        <span class="tech-tag">ESP32</span>
+                        <span class="tech-tag">Protocol Buffers</span>
+                        <span class="tech-tag">MQTT</span>
+                        <span class="tech-tag">Real-time Analytics</span>
+                    </div>
+                    <div class="project-achievements">
+                        <div class="achievement-item">
+                            <span class="achievement-icon">☁️</span>
+                            <span>Cloud-connected battery monitoring</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-icon">📈</span>
+                            <span>Optimized data transmission protocol</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Architecture</a>
+                        <a href="#" class="project-link">Live Demo</a>
+                    </div>
+                </div>
+
+                <!-- Project 8: ECU Test Automation -->
+                <div class="project-card fade-in" data-category="automation embedded">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">ECU Test Automation</h3>
+                        </div>
+                        <span class="project-type">Automation</span>
+                    </div>
+                    <p class="project-description">
+                        Developed comprehensive test automation framework for ECU validation using Python scripts and C code. 
+                        Independently diagnosed power-line issues through systematic testing and implemented hardware modifications 
+                        to resolve faults, ensuring reliable ECU operation.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python Automation</span>
+                        <span class="tech-tag">C Programming</span>
+                        <span class="tech-tag">ECU Testing</span>
+                        <span class="tech-tag">Fault Diagnosis</span>
+                        <span class="tech-tag">Hardware Debugging</span>
+                    </div>
+                    <div class="project-achievements">
+                        <div class="achievement-item">
+                            <span class="achievement-icon">🐛</span>
+                            <span>Advanced fault diagnosis and resolution</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-icon">⚡</span>
+                            <span>Automated testing framework development</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Test Suite</a>
+                        <a href="#" class="project-link">Case Study</a>
+                    </div>
+                </div>
+
+                <!-- Project 9: Microchip CLB Challenge -->
+                <div class="project-card fade-in" data-category="competition bms">
+                    <div class="project-header">
+                        <div>
+                            <h3 class="project-title">Microchip CLB Design Challenge</h3>
+                        </div>
+                        <span class="project-type">Competition</span>
+                    </div>
+                    <p class="project-description">
+                        Implemented a fault bypass method for BMS battery pack using Configurable Logic Blocks (CLB) as a fast, reliable controller. 
+                        This innovative approach deepened understanding of integrated circuit design and provided robust battery protection mechanisms.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Microchip CLB</span>
+                        <span class="tech-tag">BMS Protection</span>
+                        <span class="tech-tag">Fault Bypass</span>
+                        <span class="tech-tag">Hardware Logic</span>
+                        <span class="tech-tag">Battery Safety</span>
+                    </div>
+                    <div class="project-achievements">
+                        <div class="achievement-item">
+                            <span class="achievement-icon">🏆</span>
+                            <span>Advanced BMS protection methodology</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-icon">🔧</span>
+                            <span>Hardware-level fault management</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Challenge Details</a>
+                        <a href="#" class="project-link">Implementation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competition Achievements -->
+    <section class="competition-section">
+        <div class="competition-container">
+            <h2 class="section-title fade-in">Competition Achievements</h2>
+            <div class="competition-grid">
+                <div class="competition-card fade-in">
+                    <div class="competition-icon">🏆</div>
+                    <h3 class="competition-title">Xylem Student Innovation Challenge</h3>
+                    <div class="competition-year">2021, 2023, 2024</div>
+                    <p class="competition-description">
+                        Winner for 4 consecutive years with innovative eco-friendly bricks from waste PCBs, 
+                        featuring translucent durability with embedded programmable lighting for sustainable housing.
+                    </p>
+                    <div class="competition-result">Winner × 4</div>
+                </div>
+                
+                <div class="competition-card fade-in">
+                    <div class="competition-icon">🤖</div>
+                    <h3 class="competition-title">NXP Design Contest</h3>
+                    <div class="competition-year">2025</div>
+                    <p class="competition-description">
+                        Idea selected for development on FRDM i.MX 93 platform - autonomous exploration robot 
+                        with live 3D mapping via TOF sensors and camera-based night vision.
+                    </p>
+                    <div class="competition-result">Selected</div>
+                </div>
+                
+                <div class="competition-card fade-in">
+                    <div class="competition-icon">🔊</div>
+                    <h3 class="competition-title">ElectronicWings + DigiKey Challenge</h3>
+                    <div class="competition-year">2025</div>
+                    <p class="competition-description">
+                        Selected from 1343 applicants for noise-cancelling chamber development using 
+                        ultrasonic drivers and edge computing with ADI MAX78000FTHR evaluation kit.
+                    </p>
+                    <div class="competition-result">Selected</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://linkedin.com/in/rama-kant-kumar" class="social-link" target="_blank">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/hullterminator" class="social-link" target="_blank">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="mailto:ramakantadgitm@gmail.com" class="social-link">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="footer-text">
+                © 2024 Rama Kant Kumar. All rights reserved. | Electronics Hardware Design Engineer
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Project filtering functionality
+        class ProjectFilter {
+            constructor() {
+                this.currentFilter = 'all';
+                this.projects = document.querySelectorAll('.project-card');
+                this.filterBtns = document.querySelectorAll('.filter-btn');
+                this.init();
+            }
+            
+            init() {
+                this.filterBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.setActiveFilter(e.target);
+                        this.filterProjects(e.target.dataset.filter);
+                    });
+                });
+                
+                this.setupScrollAnimations();
+            }
+            
+            setActiveFilter(activeBtn) {
+                this.filterBtns.forEach(btn => btn.classList.remove('active'));
+                activeBtn.classList.add('active');
+            }
+            
+            filterProjects(filter) {
+                this.currentFilter = filter;
+                
+                this.projects.forEach(project => {
+                    const categories = project.dataset.category.split(' ');
+                    const shouldShow = filter === 'all' || categories.includes(filter);
+                    
+                    if (shouldShow) {
+                        project.style.display = 'block';
+                        project.style.opacity = '0';
+                        project.style.transform = 'translateY(30px)';
+                        
+                        setTimeout(() => {
+                            project.style.opacity = '1';
+                            project.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        project.style.opacity = '0';
+                        project.style.transform = 'translateY(-30px)';
+                        
+                        setTimeout(() => {
+                            project.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            }
+            
+            setupScrollAnimations() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, observerOptions);
+
+                document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+        }
+        
+        // Project card interactions
+        class ProjectInteractions {
+            constructor() {
+                this.projectCards = document.querySelectorAll('.project-card');
+                this.setupHoverEffects();
+                this.setupModalSystem();
+            }
+            
+            setupHoverEffects() {
+                this.projectCards.forEach(card => {
+                    card.addEventListener('mouseenter', () => {
+                        anime({
+                            targets: card,
+                            scale: 1.02,
+                            duration: 300,
+                            easing: 'easeOutCubic'
+                        });
+                    });
+                    
+                    card.addEventListener('mouseleave', () => {
+                        anime({
+                            targets: card,
+                            scale: 1,
+                            duration: 300,
+                            easing: 'easeOutCubic'
+                        });
+                    });
+                });
+            }
+            
+            setupModalSystem() {
+                this.projectCards.forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        if (e.target.tagName !== 'A') {
+                            this.showProjectModal(card);
+                        }
+                    });
+                });
+            }
+            
+            showProjectModal(card) {
+                const title = card.querySelector('.project-title').textContent;
+                const description = card.querySelector('.project-description').textContent;
+                const techTags = Array.from(card.querySelectorAll('.tech-tag')).map(tag => tag.textContent);
+                
+                // Create modal (simplified for demo)
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.8);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 10000;
+                    padding: 2rem;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="
+                        background: #1a1a2e;
+                        padding: 2rem;
+                        border-radius: 1rem;
+                        max-width: 600px;
+                        border: 2px solid #00d4ff;
+                        color: white;
+                    ">
+                        <h2 style="color: #00d4ff; margin-bottom: 1rem;">${title}</h2>
+                        <p style="margin-bottom: 1rem; line-height: 1.6;">${description}</p>
+                        <div style="margin-bottom: 1rem;">
+                            <strong>Technologies:</strong> ${techTags.join(', ')}
+                        </div>
+                        <button onclick="this.parentElement.parentElement.remove()" style="
+                            background: #ff6b35;
+                            color: white;
+                            border: none;
+                            padding: 0.5rem 1rem;
+                            border-radius: 0.5rem;
+                            cursor: pointer;
+                        ">Close</button>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // Close modal when clicking outside
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.remove();
+                    }
+                });
+            }
+        }
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new ProjectFilter();
+            new ProjectInteractions();
+        });
+    </script>
+</body>
+</html>
