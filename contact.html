@@ -285,6 +285,13 @@
             font-size: 1rem;
             transition: all 0.3s ease;
         }
+        select.form-select {
+            color: rgb(179, 175, 175);
+             
+            }
+           select[name="timeline"] option {
+            color: #333;             
+            }
         
         .form-input:focus, .form-select:focus, .form-textarea:focus {
             outline: none;
@@ -648,13 +655,13 @@
                             <div class="contact-value">ramakantadgitm@gmail.com</div>
                         </div>
                     </div>
-                    <div class="contact-item">
+                    <!-- <div class="contact-item">
                         <div class="contact-icon">📱</div>
                         <div class="contact-text">
                             <div class="contact-label">Phone</div>
                             <div class="contact-value">+91-9911048708</div>
                         </div>
-                    </div>
+                    </div> -->
                     <div class="contact-item">
                         <div class="contact-icon">📍</div>
                         <div class="contact-text">
@@ -682,7 +689,10 @@
                     ✅ Thank you! Your inquiry has been submitted successfully. I'll get back to you within 24 hours.
                 </div>
                 
-                <form id="contact-form">
+                <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="a9db1918-0fc2-45be-b2be-8888e3cbb69d">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
                     <div class="step-indicator">
                         <div class="step-dot active"></div>
                         <div class="step-dot"></div>
@@ -839,7 +849,7 @@
                     <div class="availability-icon">📞</div>
                     <div class="availability-title">Consultation</div>
                     <div class="availability-text">
-                        Free 30-minute consultation to discuss your project requirements.
+                        Free 20-minute consultation to discuss your project requirements.
                     </div>
                 </div>
             </div>
@@ -953,13 +963,13 @@
                 });
             }
             
-            setupFormSubmission() {
-                const form = document.getElementById('contact-form');
-                form.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    this.submitForm();
-                });
-            }
+            // setupFormSubmission() {
+            //     const form = document.getElementById('contact-form');
+            //     form.addEventListener('submit', (e) => {
+            //         e.preventDefault();
+            //         this.submitForm();
+            //     });
+            // }
             
             nextStep() {
                 if (this.validateCurrentStep()) {
