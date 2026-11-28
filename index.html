@@ -5,57 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rama Kant Kumar - Electronics Hardware Design Engineer</title>
     <meta name="description" content="Professional portfolio of Rama Kant Kumar, Electronics Hardware Design Engineer specializing in PCB design, embedded systems, IoT devices, and BMS solutions.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a1a2e'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%2300d4ff' font-family='monospace' font-weight='700' font-size='30'%3ERK%3C/text%3E%3C/svg%3E">
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
     
     <!-- Core Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.3.2/pixi.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
-    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
     
     <style>
-        :root {
-            --primary: #1a1a2e;
-            --secondary: #00d4ff;
-            --accent: #ff6b35;
-            --neutral: #f8f9fa;
-            --dark: #2d3748;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--primary);
-            color: var(--neutral);
-            overflow-x: hidden;
-        }
-        
-        .font-mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        
         /* Hero Section */
         .hero-section {
-            height: 100vh;
+            min-height: 100vh;
+            padding: 6rem 0 3rem;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
             background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
-            overflow: hidden; /* Prevent any overflow that might cause shaking */
+            overflow: hidden;
         }
         
         .hero-bg {
@@ -65,7 +36,7 @@
             width: 100%;
             height: 100%;
             z-index: 1;
-            pointer-events: none; /* Prevent any mouse interactions */
+            pointer-events: none;
         }
         
         .hero-content {
@@ -77,7 +48,7 @@
         }
         
         .hero-title {
-            font-size: clamp(3rem, 8vw, 6rem);
+            font-size: clamp(2.5rem, 8vw, 6rem);
             font-weight: 700;
             margin-bottom: 1rem;
             background: linear-gradient(45deg, var(--secondary), var(--accent));
@@ -101,66 +72,12 @@
             line-height: 1.6;
             opacity: 0.8;
         }
-        
-        /* Navigation */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(26, 26, 46, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1rem 2rem;
-            transition: all 0.3s ease;
-        }
-        
-        .nav-container {
+
+        .hero-buttons {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .nav-logo {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--secondary);
-            text-decoration: none;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-        
-        .nav-links a {
-            color: var(--neutral);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-        
-        .nav-links a:hover {
-            color: var(--secondary);
-        }
-        
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--secondary);
-            transition: width 0.3s ease;
-        }
-        
-        .nav-links a:hover::after {
-            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
         
         /* Buttons */
@@ -207,8 +124,8 @@
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+            gap: 2rem;
             text-align: center;
         }
         
@@ -240,7 +157,7 @@
         }
         
         .section-title {
-            font-size: 3rem;
+            font-size: clamp(2rem, 5vw, 3rem);
             font-weight: 700;
             text-align: center;
             margin-bottom: 3rem;
@@ -251,7 +168,7 @@
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
             gap: 2rem;
         }
         
@@ -261,12 +178,13 @@
             padding: 2rem;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
-            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
         
         .project-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-8px);
             box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
             border-color: var(--secondary);
         }
@@ -281,7 +199,8 @@
         .project-description {
             margin-bottom: 1.5rem;
             line-height: 1.6;
-            opacity: 0.8;
+            opacity: 0.85;
+            flex: 1;
         }
         
         .project-tech {
@@ -319,7 +238,7 @@
             height: 400px;
             background: rgba(255, 255, 255, 0.05);
             border-radius: 1rem;
-            padding: 2rem;
+            padding: 1.5rem;
             backdrop-filter: blur(10px);
         }
         
@@ -332,6 +251,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
             padding: 1rem;
             background: rgba(255, 255, 255, 0.05);
             border-radius: 0.5rem;
@@ -343,7 +263,8 @@
         }
         
         .skill-level {
-            width: 200px;
+            flex-shrink: 0;
+            width: clamp(120px, 30vw, 200px);
             height: 8px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 4px;
@@ -351,10 +272,11 @@
         }
         
         .skill-progress {
+            width: 0;
             height: 100%;
             background: linear-gradient(90deg, var(--secondary), var(--accent));
             border-radius: 4px;
-            transition: width 2s ease;
+            transition: width 1.6s ease;
         }
         
         /* Timeline Section */
@@ -376,11 +298,9 @@
             bottom: 0;
             width: 2px;
             background: var(--secondary);
-            box-shadow: 0 0 10px var(--secondary),
-                        0 0 20px rgba(0, 212, 255, 0.5);
-            z-index: 5;
+            box-shadow: 0 0 10px var(--secondary), 0 0 20px rgba(0, 212, 255, 0.5);
+            z-index: 1;
         }
-
         
         .timeline-item {
             position: relative;
@@ -388,7 +308,33 @@
             padding-left: 5rem;
             isolation: isolate;
         }
-
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 2rem;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 50;
+            box-shadow: 0 0 20px var(--accent), 0 0 40px rgba(255, 107, 53, 0.5);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-dot {
+            0%, 100% {
+                box-shadow: 0 0 20px var(--accent), 0 0 40px rgba(255, 107, 53, 0.5);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                box-shadow: 0 0 30px var(--accent), 0 0 60px rgba(255, 107, 53, 0.7);
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
         
         .timeline-content {
             padding: 2rem;
@@ -403,29 +349,11 @@
         .timeline-content::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             background: var(--primary);
             border-radius: 1rem;
             z-index: -1;
         }
-
-        
-        /* Solid blocker layer to hide the line behind the card */
-        .timeline-content::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: var(--primary);
-            border-radius: 1rem;
-            z-index: -1;
-        }
-
         
         .timeline-year {
             font-size: 1.2rem;
@@ -441,236 +369,45 @@
         }
         
         .timeline-description {
-            opacity: 0.8;
+            opacity: 0.85;
             line-height: 1.6;
-        }
-        
-        .timeline-line {
-            position: absolute;
-            left: 2rem;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--secondary);
-            box-shadow: 0 0 10px var(--secondary),
-                        0 0 20px rgba(0, 212, 255, 0.5);
-            z-index: 1;
-        }
-        
-        .timeline-item {
-            position: relative;
-            margin-bottom: 3rem;
-            padding-left: 5rem;
-        }
-        
-        /* Automatic dot for every timeline-item using ::before */
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 2rem;
-            top: 50%;
-            width: 20px;
-            height: 20px;
-            background: var(--accent);
-            border: 3px solid var(--primary);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 50;
-            box-shadow: 0 0 20px var(--accent), 
-                        0 0 40px var(--accent),
-                        0 0 60px rgba(255, 107, 53, 0.5);
-            animation: pulse-dot 2s ease-in-out infinite;
-        }
-        
-        @keyframes pulse-dot {
-            0%, 100% {
-                box-shadow: 0 0 20px var(--accent), 
-                            0 0 40px var(--accent),
-                            0 0 60px rgba(255, 107, 53, 0.5);
-            }
-            50% {
-                box-shadow: 0 0 30px var(--accent), 
-                            0 0 60px var(--accent),
-                            0 0 80px rgba(255, 107, 53, 0.7);
-            }
-        }
-        
-        .timeline-content {
-            padding: 2rem;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 1rem;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            position: relative;
-            z-index: 10;
-        }
-        
-        .timeline-content::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: var(--primary);
-            border-radius: 1rem;
-            z-index: -1;
-        }
-
-        
-        @keyframes pulse-dot {
-            0%, 100% {
-                box-shadow: 0 0 20px var(--accent), 
-                            0 0 40px var(--accent),
-                            0 0 60px rgba(255, 107, 53, 0.5);
-            }
-            50% {
-                box-shadow: 0 0 30px var(--accent), 
-                            0 0 60px var(--accent),
-                            0 0 80px rgba(255, 107, 53, 0.7);
-            }
-        }
-
-
-        
-        @keyframes pulse-dot {
-            0%, 100% {
-                box-shadow: 0 0 20px var(--accent), 
-                            0 0 40px var(--accent),
-                            0 0 60px rgba(255, 107, 53, 0.5);
-                transform: translate(-50%, -50%) scale(1);
-            }
-            50% {
-                box-shadow: 0 0 30px var(--accent), 
-                            0 0 60px var(--accent),
-                            0 0 80px rgba(255, 107, 53, 0.7);
-                transform: translate(-50%, -50%) scale(1.1);
-            }
-        }
-
-        
-        /* Footer */
-        .footer {
-            background: var(--dark);
-            padding: 3rem 2rem 2rem;
-            text-align: center;
-        }
-        
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-        
-        .social-link {
-            color: var(--secondary);
-            font-size: 1.5rem;
-            transition: color 0.3s ease;
-        }
-        
-        .social-link:hover {
-            color: var(--accent);
-        }
-        
-        .footer-text {
-            opacity: 0.8;
-            font-size: 0.9rem;
         }
         
         /* Responsive Design */
         @media (max-width: 768px) {
-            .nav-links {
-                display: none;
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
             }
-            
-            .hero-title {
-                font-size: 2.5rem;
-            }
-            
-            .hero-subtitle {
-                font-size: 1.2rem;
-            }
-            
+
             .skills-container {
                 grid-template-columns: 1fr;
                 gap: 2rem;
             }
-            
+
+            .skills-chart {
+                height: 320px;
+                padding: 0.5rem;
+            }
+
+            .skill-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.6rem;
+            }
+
+            .skill-level {
+                width: 100%;
+            }
+
+            .timeline-line,
+            .timeline-item::before {
+                display: none;
+            }
+
             .timeline-item {
-                flex-direction: column !important;
-                text-align: center;
+                padding-left: 0;
             }
-            
-            .timeline-line {
-                display: none;
-            }
-            
-            .timeline-dot {
-                display: none;
-            }
-            
-            .timeline-content {
-                margin: 0;
-            }
-        }
-        
-        /* Animation Classes */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
-            will-change: transform, opacity; /* Optimize for smooth animations */
-        }
-        
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .slide-in-left {
-            opacity: 0;
-            transform: translateX(-50px);
-            transition: all 0.6s ease;
-            will-change: transform, opacity;
-        }
-        
-        .slide-in-left.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        
-        .slide-in-right {
-            opacity: 0;
-            transform: translateX(50px);
-            transition: all 0.6s ease;
-            will-change: transform, opacity;
-        }
-        
-        .slide-in-right.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        
-        /* Performance optimizations */
-        .hero-content, .project-card, .skill-item, .timeline-content {
-            will-change: transform;
-        }
-        
-        /* Prevent scrolling issues */
-        html, body {
-            overflow-x: hidden;
-            position: relative;
-        }
-        
-        /* Smooth scrolling */
-        html {
-            scroll-behavior: smooth;
         }
     </style>
 </head>
@@ -678,9 +415,14 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
-            <a href="#" class="nav-logo">RK</a>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
+            <a href="index.html" class="nav-logo">RK</a>
+            <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <ul class="nav-links" id="primary-nav">
+                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
@@ -731,7 +473,7 @@
     <section class="projects-section">
         <h2 class="section-title fade-in">Featured Projects</h2>
         <div class="projects-grid">
-            <div class="project-card fade-in" onclick="window.location.href='projects.html'">
+            <div class="project-card fade-in">
                 <h3 class="project-title">16-Channel DAQ System</h3>
                 <p class="project-description">
                     Independently designed and developed complete hardware for a 16-channel data acquisition system, 
@@ -742,10 +484,10 @@
                     <span class="tech-tag">RS-485</span>
                     <span class="tech-tag">Data Acquisition</span>
                 </div>
-                <a href="projects.html" class="btn btn-secondary">Learn More</a>
+                <a href="projects.html#daq-system" class="btn btn-secondary">Learn More</a>
             </div>
             
-            <div class="project-card fade-in" onclick="window.location.href='projects.html'">
+            <div class="project-card fade-in">
                 <h3 class="project-title">IoT Sensor Hub for Smart Bus</h3>
                 <p class="project-description">
                     Led a 4-member hardware team for an IoT sensor hub integrating 7-8 environmental sensors with 
@@ -756,10 +498,10 @@
                     <span class="tech-tag">Team Leadership</span>
                     <span class="tech-tag">Environmental Sensors</span>
                 </div>
-                <a href="projects.html" class="btn btn-secondary">Learn More</a>
+                <a href="projects.html#smart-bus-iot" class="btn btn-secondary">Learn More</a>
             </div>
             
-            <div class="project-card fade-in" onclick="window.location.href='projects.html'">
+            <div class="project-card fade-in">
                 <h3 class="project-title">CNC Plotter Machine</h3>
                 <p class="project-description">
                     Developed a low-cost, precise 2D CNC plotter using Arduino Uno and GRBL with user-friendly 
@@ -771,7 +513,7 @@
                     <span class="tech-tag">GRBL</span>
                     <span class="tech-tag">Published Research</span>
                 </div>
-                <a href="projects.html" class="btn btn-secondary">Learn More</a>
+                <a href="projects.html#cnc-plotter" class="btn btn-secondary">Learn More</a>
             </div>
         </div>
     </section>
@@ -835,8 +577,6 @@
                 </div>
             </div>
             
-            <div class="timeline-dot"></div>
-            
             <div class="timeline-item slide-in-right">
                 <div class="timeline-content">
                     <div class="timeline-year">2024</div>
@@ -848,8 +588,6 @@
                 </div>
             </div>
             
-            <div class="timeline-dot"></div>
-            
             <div class="timeline-item slide-in-left">
                 <div class="timeline-content">
                     <div class="timeline-year">2024</div>
@@ -860,8 +598,6 @@
                     </div>
                 </div>
             </div>
-            
-            <div class="timeline-dot"></div>
             
             <div class="timeline-item slide-in-right">
                 <div class="timeline-content">
@@ -881,18 +617,18 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="social-links">
-                <a href="https://linkedin.com/in/rama-kant-kumar" class="social-link" target="_blank">
-                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <a href="https://linkedin.com/in/rama-kant-kumar" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
                     </svg>
                 </a>
-                <a href="https://github.com/hullterminator" class="social-link" target="_blank">
-                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <a href="https://github.com/hullterminator" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                     </svg>
                 </a>
-                <a href="mailto:ramakantadgitm@gmail.com" class="social-link">
-                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <a href="mailto:ramakantadgitm@gmail.com" class="social-link" aria-label="Send email to Rama Kant Kumar">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
                     </svg>
                 </a>
