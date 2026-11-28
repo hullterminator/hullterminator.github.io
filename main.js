@@ -296,125 +296,170 @@ class PortfolioApp {
         skillsObserver.observe(skillsSection);
     }
 
-    // Circuit background animation with p5.js
+    // Circuit background animation using software-backed 2D canvas (avoids GPU Canvas2D path artifacts)
     setupCircuitBackground() {
         const heroBg = document.getElementById('hero-bg');
-        if (!heroBg || this.reducedMotion || typeof p5 === 'undefined') return;
+        if (!heroBg || this.reducedMotion) return;
 
-        new p5((p) => {
-            const nodes = [];
-            const connections = [];
-            const particles = [];
-            let stopped = false;
+        const canvas = document.createElement('canvas');
+        canvas.setAttribute('aria-hidden', 'true');
+        canvas.style.position = 'absolute';
+        canvas.style.inset = '0';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.display = 'block';
+        canvas.style.pointerEvents = 'none';
+        heroBg.replaceChildren(canvas);
 
-            p.setup = () => {
-                const canvas = p.createCanvas(1920, 1080);
-                canvas.parent('hero-bg');
-                canvas.style('position', 'absolute');
-                canvas.style('top', '0');
-                canvas.style('left', '0');
-                canvas.style('width', '100%');
-                canvas.style('height', '100%');
-                canvas.style('object-fit', 'cover');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return;
 
-                for (let i = 0; i < 30; i++) {
-                    nodes.push({
-                        x: p.random(p.width),
-                        y: p.random(p.height),
-                        vx: p.random(-0.3, 0.3),
-                        vy: p.random(-0.3, 0.3)
-                    });
-                }
+        let width = Math.max(heroBg.clientWidth || window.innerWidth, 1);
+        let height = Math.max(heroBg.clientHeight || window.innerHeight, 1);
+        canvas.width = width;
+        canvas.height = height;
 
-                for (let i = 0; i < nodes.length; i++) {
-                    for (let j = i + 1; j < nodes.length; j++) {
-                        if (p.dist(nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y) < 200) {
-                            connections.push({ from: i, to: j });
-                        }
-                    }
-                }
-
-                for (let i = 0; i < 10; i++) {
-                    particles.push({
-                        x: p.random(p.width),
-                        y: p.random(p.height),
-                        vx: p.random(-0.5, 0.5),
-                        vy: p.random(-0.5, 0.5),
-                        life: p.random(150, 255)
-                    });
-                }
-            };
-
-            p.draw = () => {
-                p.clear();
-
-                p.stroke(0, 212, 255, 80);
-                p.strokeWeight(1);
-                p.noFill();
-
-                for (const node of nodes) {
-                    node.x += node.vx;
-                    node.y += node.vy;
-
-                    if (node.x < 50 || node.x > p.width - 50) node.vx *= -1;
-                    if (node.y < 50 || node.y > p.height - 50) node.vy *= -1;
-
-                    node.x = p.constrain(node.x, 0, p.width);
-                    node.y = p.constrain(node.y, 0, p.height);
-                    p.circle(node.x, node.y, 3);
-                }
-
-                p.stroke(0, 212, 255, 30);
-                p.strokeWeight(0.5);
-
-                for (const conn of connections) {
-                    const from = nodes[conn.from];
-                    const to = nodes[conn.to];
-                    p.line(from.x, from.y, to.x, to.y);
-                }
-
-                p.fill(255, 107, 53, 100);
-                p.noStroke();
-
-                for (const particle of particles) {
-                    particle.x += particle.vx;
-                    particle.y += particle.vy;
-                    particle.life -= 0.5;
-
-                    if (
-                        particle.life <= 0 ||
-                        particle.x < 0 ||
-                        particle.x > p.width ||
-                        particle.y < 0 ||
-                        particle.y > p.height
-                    ) {
-                        particle.x = p.random(p.width);
-                        particle.y = p.random(p.height);
-                        particle.vx = p.random(-0.5, 0.5);
-                        particle.vy = p.random(-0.5, 0.5);
-                        particle.life = p.random(150, 255);
-                    }
-
-                    p.circle(particle.x, particle.y, 2);
-                }
-            };
-
-            p.windowResized = () => {};
-
-            document.addEventListener('visibilitychange', () => {
-                if (stopped) return;
-                if (document.hidden) {
-                    p.noLoop();
-                } else {
-                    p.loop();
-                }
+        const nodes = [];
+        const nodeCount = 28;
+        for (let i = 0; i < nodeCount; i++) {
+            nodes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.6,
+                vy: (Math.random() - 0.5) * 0.6
             });
+        }
 
-            setTimeout(() => {
-                stopped = true;
-                p.noLoop();
-            }, 30000);
+        const particles = [];
+        for (let i = 0; i < 10; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5),
+                vy: (Math.random() - 0.5),
+                life: 150 + Math.random() * 105
+            });
+        }
+
+        const maxDistSq = 180 * 180;
+        let rafId = null;
+        let stopped = false;
+
+        const drawFrame = () => {
+            ctx.clearRect(0, 0, width, height);
+
+            // Subtle circuit connections between nearby nodes
+            ctx.strokeStyle = 'rgba(0, 212, 255, 0.14)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (let i = 0; i < nodes.length; i++) {
+                const a = nodes[i];
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const b = nodes[j];
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    if (dx * dx + dy * dy < maxDistSq) {
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                    }
+                }
+            }
+            ctx.stroke();
+
+            // Circuit nodes
+            ctx.fillStyle = 'rgba(0, 212, 255, 0.35)';
+            for (const node of nodes) {
+                node.x += node.vx;
+                node.y += node.vy;
+
+                if (node.x < 24 || node.x > width - 24) node.vx *= -1;
+                if (node.y < 24 || node.y > height - 24) node.vy *= -1;
+
+                node.x = Math.max(0, Math.min(width, node.x));
+                node.y = Math.max(0, Math.min(height, node.y));
+                ctx.fillRect(Math.round(node.x) - 1, Math.round(node.y) - 1, 3, 3);
+            }
+
+            // Flowing signal particles
+            ctx.fillStyle = 'rgba(255, 107, 53, 0.45)';
+            for (const particle of particles) {
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+                particle.life -= 0.5;
+
+                if (
+                    particle.life <= 0 ||
+                    particle.x < 0 ||
+                    particle.x > width ||
+                    particle.y < 0 ||
+                    particle.y > height
+                ) {
+                    particle.x = Math.random() * width;
+                    particle.y = Math.random() * height;
+                    particle.vx = Math.random() - 0.5;
+                    particle.vy = Math.random() - 0.5;
+                    particle.life = 150 + Math.random() * 105;
+                }
+
+                ctx.fillRect(Math.round(particle.x) - 1, Math.round(particle.y) - 1, 2, 2);
+            }
+        };
+
+        const tick = () => {
+            if (stopped || document.hidden) return;
+            drawFrame();
+            rafId = requestAnimationFrame(tick);
+        };
+
+        const startLoop = () => {
+            if (stopped || rafId !== null) return;
+            rafId = requestAnimationFrame(tick);
+        };
+
+        const stopLoop = () => {
+            if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        };
+
+        window.addEventListener(
+            'resize',
+            utils.debounce(() => {
+                const nextW = Math.max(heroBg.clientWidth || window.innerWidth, 1);
+                const nextH = Math.max(heroBg.clientHeight || window.innerHeight, 1);
+                if (nextW === width && nextH === height) return;
+                const scaleX = nextW / width;
+                const scaleY = nextH / height;
+                width = nextW;
+                height = nextH;
+                canvas.width = width;
+                canvas.height = height;
+                nodes.forEach((n) => {
+                    n.x *= scaleX;
+                    n.y *= scaleY;
+                });
+                drawFrame();
+            }, 150)
+        );
+
+        document.addEventListener('visibilitychange', () => {
+            if (stopped) return;
+            if (document.hidden) {
+                stopLoop();
+            } else {
+                startLoop();
+            }
         });
+
+        drawFrame();
+        startLoop();
+
+        setTimeout(() => {
+            stopped = true;
+            stopLoop();
+            drawFrame();
+        }, 30000);
     }
 
     // Shared navigation scroll state, mobile drawer toggle, and smooth anchor scrolling
