@@ -150,6 +150,72 @@
             opacity: 0.8;
             font-size: 0.9rem;
         }
+
+        .form-status {
+            display: none;
+            padding: 1rem 1.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(74, 222, 128, 0.12);
+            border: 1px solid rgba(74, 222, 128, 0.6);
+            color: #86efac;
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.6);
+            color: #fca5a5;
+        }
+
+        .form-status-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.85rem;
+        }
+
+        .form-status-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 0.45rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .form-status-btn.primary {
+            background: var(--secondary);
+            color: var(--primary);
+            border: 1px solid var(--secondary);
+        }
+
+        .form-status-btn.primary:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .form-status-btn.secondary {
+            background: transparent;
+            color: var(--neutral);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .form-status-btn.secondary:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
         
         .form-step {
             display: none;
@@ -524,6 +590,8 @@
                     <h3 class="form-title">Project Inquiry</h3>
                     <p class="form-subtitle">Tell me about your project and let's get started</p>
                 </div>
+
+                <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
                 
                 <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="a9db1918-0fc2-45be-b2be-8888e3cbb69d">
@@ -722,6 +790,7 @@
                 this.currentStep = 1;
                 this.totalSteps = 3;
                 this.selectedProjectType = null;
+                this.isSubmitting = false;
                 this.init();
             }
 
@@ -806,26 +875,163 @@
                     }
                 });
 
-                form.addEventListener('submit', (e) => {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
                     if (this.currentStep < this.totalSteps) {
-                        e.preventDefault();
                         this.nextStep();
                         return;
                     }
-                    if (!this.validateCurrentStep()) {
-                        e.preventDefault();
+                    if (!this.validateCurrentStep() || this.isSubmitting) {
                         return;
                     }
                     const projectTypeInput = document.getElementById('project-type-input');
                     if (projectTypeInput && !projectTypeInput.value) {
                         projectTypeInput.value = this.selectedProjectType || 'general';
                     }
+                    await this.submitForm(form);
                 });
+            }
+
+            async submitForm(form) {
+                const submitBtn = document.getElementById('submit-form');
+                const prev3Btn = document.getElementById('prev-3');
+                this.isSubmitting = true;
+                this.clearFormStatus();
+
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Sending...';
+                }
+                if (prev3Btn) {
+                    prev3Btn.disabled = true;
+                }
+
+                try {
+                    const payload = Object.fromEntries(new FormData(form).entries());
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Accept: 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+
+                    if (!response.ok || !result || !result.success) {
+                        throw new Error((result && result.message) || 'Failed to submit inquiry. Please try again.');
+                    }
+
+                    this.resetForm();
+                    this.showFormStatus(
+                        'success',
+                        "Thank you! Your inquiry has been submitted successfully. I'll get back to you within 24 hours."
+                    );
+
+                    const reducedMotion =
+                        typeof window.matchMedia === 'function' &&
+                        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    const formContainer = document.querySelector('.form-container');
+                    const navbarHeight = document.querySelector('.navbar')?.offsetHeight || 72;
+                    const targetTop =
+                        window.innerWidth <= 768 && formContainer
+                            ? Math.max(0, formContainer.getBoundingClientRect().top + window.scrollY - navbarHeight - 16)
+                            : 0;
+                    window.scrollTo({ top: targetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
+                } catch (err) {
+                    this.showFormStatus(
+                        'error',
+                        (err && err.message) || 'Unable to send inquiry right now. Please try again in a moment.'
+                    );
+                } finally {
+                    this.isSubmitting = false;
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Send Inquiry';
+                    }
+                    if (prev3Btn) {
+                        prev3Btn.disabled = false;
+                    }
+                }
+            }
+
+            showFormStatus(type, message) {
+                const statusEl = document.getElementById('form-status');
+                if (!statusEl) return;
+
+                statusEl.className = `form-status ${type}`;
+                const msgP = document.createElement('p');
+                msgP.textContent = message;
+
+                const children = [msgP];
+                if (type === 'success') {
+                    const actions = document.createElement('div');
+                    actions.className = 'form-status-actions';
+
+                    const homeLink = document.createElement('a');
+                    homeLink.href = 'index.html';
+                    homeLink.className = 'form-status-btn primary';
+                    homeLink.textContent = 'Return to Home';
+
+                    const dismissBtn = document.createElement('button');
+                    dismissBtn.type = 'button';
+                    dismissBtn.className = 'form-status-btn secondary';
+                    dismissBtn.textContent = 'Dismiss';
+                    dismissBtn.addEventListener('click', () => this.clearFormStatus());
+
+                    actions.append(homeLink, dismissBtn);
+                    children.push(actions);
+                }
+
+                statusEl.replaceChildren(...children);
+            }
+
+            clearFormStatus() {
+                const statusEl = document.getElementById('form-status');
+                if (!statusEl) return;
+                statusEl.className = 'form-status';
+                statusEl.replaceChildren();
+            }
+
+            resetForm() {
+                const form = document.getElementById('contact-form');
+                if (form) {
+                    form.reset();
+                }
+
+                document.querySelectorAll('.project-type-card').forEach((card) => {
+                    card.classList.remove('selected');
+                    card.setAttribute('aria-pressed', 'false');
+                });
+
+                const projectTypeInput = document.getElementById('project-type-input');
+                if (projectTypeInput) {
+                    projectTypeInput.value = '';
+                    projectTypeInput.setAttribute('value', '');
+                }
+
+                this.currentStep = 1;
+                this.selectedProjectType = null;
+                this.updateStepDisplay();
+                this.updateStepIndicator();
+
+                const nextBtn = document.getElementById('next-1');
+                if (nextBtn) {
+                    nextBtn.disabled = true;
+                }
+
+                const slider = document.querySelector('.slider');
+                const budgetDisplay = document.getElementById('budget-display');
+                if (slider && budgetDisplay) {
+                    const defaultVal = parseInt(slider.value || '10000', 10);
+                    budgetDisplay.textContent = this.formatCurrency(Number.isFinite(defaultVal) ? defaultVal : 10000);
+                }
             }
 
             nextStep() {
                 if (this.currentStep >= this.totalSteps) return;
                 if (this.validateCurrentStep()) {
+                    this.clearFormStatus();
                     this.currentStep++;
                     this.updateStepDisplay();
                     this.updateStepIndicator();
